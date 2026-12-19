@@ -23,7 +23,7 @@ export default function App() {
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-zinc-200">
           <div className="flex items-center gap-3.5">
             <img
-              src="/assets/aistudio/images_24f735a9.jpg"
+              src="./assets/aistudio/images_24f735a9.jpg"
               alt="ATAST Member"
               title="Tunisian Association for the Future of Sciences and Technology"
               className="h-12 w-12 rounded-full object-contain shrink-0"
