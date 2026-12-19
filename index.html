@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cooling Veins</title>
-  <meta name="description" content="Conceptual engineering comparison of parallel-channel and hierarchical branching-channel cold plates under a central hotspot heat distribution." />
+  <meta name="description" content="Interactive engineering visualization connecting a 4-zone adaptive Cooling Veins cold plate simulation to its ISO process control flowchart." />
   <meta property="og:title" content="Cooling Veins" />
-  <meta property="og:description" content="Conceptual engineering comparison of parallel-channel and hierarchical branching-channel cold plates under a central hotspot heat distribution." />
+  <meta property="og:description" content="Interactive engineering visualization connecting a 4-zone adaptive Cooling Veins cold plate simulation to its ISO process control flowchart." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
@@ -30,9 +30,6 @@
 
     main {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
       background: #ffffff;
     }
 
@@ -40,12 +37,12 @@
       width: 100%;
       max-width: 1240px;
       margin: 0 auto;
-      padding: 32px 24px;
+      padding: 28px 24px 36px;
     }
 
     @media (min-width: 640px) {
       .container {
-        padding: 40px 32px;
+        padding: 36px 32px 44px;
       }
     }
 
@@ -53,7 +50,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      padding-bottom: 24px;
+      padding-bottom: 20px;
       border-bottom: 1px solid #e4e4e7;
     }
 
@@ -100,30 +97,59 @@
       white-space: nowrap;
     }
 
-    .heat-label {
-      margin: 0;
-      font-size: 13px;
-      color: #71717a;
-      white-space: nowrap;
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
-    .heat-label strong {
+    .sys-btn {
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 500;
+      border: 1px solid #a1a1aa;
+      border-radius: 3px;
+      background: #18181b;
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .sys-btn:hover {
+      background: #27272a;
+    }
+
+    .sys-btn.inactive {
+      background: #ffffff;
       color: #27272a;
+      border-color: #a1a1aa;
+    }
+
+    .sys-btn.inactive:hover {
+      background: #f4f4f5;
+    }
+
+    .sys-btn:focus-visible,
+    .zone-btn:focus-visible {
+      outline: 2px solid #1d4ed8;
+      outline-offset: 2px;
     }
 
     .plates {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 40px;
-      padding: 36px 0;
+      gap: 36px;
+      padding: 30px 0 28px;
     }
 
     @media (min-width: 1024px) {
       .plates {
         grid-template-columns: 1fr 1fr;
         gap: 0;
-        padding: 44px 0;
+        padding: 34px 0 32px;
       }
 
       .plate-col-left {
@@ -145,7 +171,7 @@
     }
 
     figcaption {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: baseline;
       gap: 8px;
@@ -176,23 +202,153 @@
       height: auto;
     }
 
+    .zone-bar {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .zone-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      color: #27272a;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .zone-btn:hover {
+      background: #fafafa;
+      border-color: #71717a;
+    }
+
+    .zone-btn.scanning {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .zone-btn .z-name {
+      font-weight: 600;
+      font-size: 11.5px;
+      color: #18181b;
+    }
+
+    .zone-btn .z-state {
+      font-size: 11px;
+      color: #52525b;
+    }
+
+    .zone-btn[data-level="high"] .z-state { color: #b91c1c; font-weight: 500; }
+    .zone-btn[data-level="medium"] .z-state { color: #a16207; font-weight: 500; }
+    .zone-btn[data-level="low"] .z-state { color: #1d4ed8; font-weight: 500; }
+
+    .zone-hint {
+      margin: 6px 0 0;
+      font-size: 11.5px;
+      color: #71717a;
+      text-align: center;
+    }
+
     .flowchart-section {
-      padding: 36px 0 40px;
+      padding: 28px 0 32px;
       border-top: 1px solid #e4e4e7;
+    }
+
+    .flowchart-status {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: #52525b;
+      text-align: center;
+    }
+
+    .flowchart-status strong {
+      color: #18181b;
+      font-weight: 600;
     }
 
     .flowchart-frame {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      border: 1px solid #e4e4e7;
       background: #ffffff;
     }
 
-    .flowchart-frame img {
+    .flowchart-frame svg {
       display: block;
       width: 100%;
       height: auto;
+    }
+
+    .fc-shape {
+      transition: fill 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+    }
+
+    .fc-edge {
+      transition: stroke 180ms ease, stroke-width 180ms ease;
+    }
+
+    .fc-node-active .fc-shape {
+      fill: #dbeafe !important;
+      stroke: #1d4ed8 !important;
+      stroke-width: 2.3 !important;
+    }
+
+    .fc-node-active-high .fc-shape {
+      fill: #fee2e2 !important;
+      stroke: #b91c1c !important;
+      stroke-width: 2.3 !important;
+    }
+
+    .fc-node-active-low .fc-shape {
+      fill: #e0f2fe !important;
+      stroke: #0369a1 !important;
+      stroke-width: 2.3 !important;
+    }
+
+    .fc-node-active-mid .fc-shape {
+      fill: #fef9c3 !important;
+      stroke: #a16207 !important;
+      stroke-width: 2.3 !important;
+    }
+
+    .fc-node-active-end .fc-shape {
+      fill: #e4e4e7 !important;
+      stroke: #18181b !important;
+      stroke-width: 2.3 !important;
+    }
+
+    .fc-edge-active {
+      stroke: #1d4ed8 !important;
+      stroke-width: 2.2 !important;
+    }
+
+    .fc-edge-active-high {
+      stroke: #b91c1c !important;
+      stroke-width: 2.2 !important;
+    }
+
+    .fc-edge-active-mid {
+      stroke: #a16207 !important;
+      stroke-width: 2.2 !important;
+    }
+
+    .fc-edge-active-low {
+      stroke: #0369a1 !important;
+      stroke-width: 2.2 !important;
+    }
+
+    .fc-clickable {
+      cursor: pointer;
     }
 
     footer {
@@ -252,6 +408,14 @@
       margin: 0;
       color: #71717a;
     }
+
+    .sensor-badge {
+      cursor: pointer;
+    }
+
+    .heat-cell {
+      transition: fill 200ms ease, fill-opacity 200ms ease;
+    }
   </style>
 </head>
 <body>
@@ -269,7 +433,11 @@
             <p class="attribution">ATAST <span aria-hidden="true">&middot;</span> by Youssef Aoun</p>
           </div>
         </div>
-        <p class="heat-label">Heat distribution: <strong>Central hotspot</strong></p>
+        <div class="header-actions">
+          <button type="button" id="system-toggle" class="sys-btn" aria-pressed="true">
+            System Active: Yes
+          </button>
+        </div>
       </header>
 
       <section class="plates" aria-label="Cold plate channel comparison">
@@ -290,25 +458,20 @@
               <span class="fig-title">Cooling Veins</span>
             </figcaption>
             <div class="svg-wrap" id="plate-veins"></div>
+            <div class="zone-bar" id="zone-controls" role="group" aria-label="Zone heat sensors"></div>
+            <p class="zone-hint">Click any zone (Z1&ndash;Z4) to cycle its heat level and watch the flowchart and valves respond.</p>
           </figure>
         </div>
       </section>
 
-      <section class="flowchart-section" aria-label="Cooling Veins control logic flowchart">
+      <section class="flowchart-section" aria-label="Live ISO control flowchart">
         <figure>
           <figcaption>
             <span class="fig-num">Fig. 3</span>
-            <span class="fig-title">System flowchart</span>
+            <span class="fig-title">Live control flowchart</span>
           </figcaption>
-          <div class="flowchart-frame">
-            <img
-              src="./assets/aistudio/Flowchart_for_cooling_veins_system_882504c2_2K_2f553419.jpg"
-              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='./public/assets/aistudio/Flowchart_for_cooling_veins_system_882504c2_2K_2f553419.jpg';}"
-              alt="Cooling Veins sensor-guided adaptive liquid cooling process flow diagram"
-              referrerpolicy="no-referrer"
-              loading="lazy"
-            />
-          </div>
+          <p class="flowchart-status" id="fc-status">Initializing sensor scan&hellip;</p>
+          <div class="flowchart-frame" id="flowchart-container"></div>
         </figure>
       </section>
 
@@ -326,7 +489,7 @@
               <svg width="12" height="12" aria-hidden="true">
                 <rect x="0.5" y="0.5" width="11" height="11" fill="#FDE047" fill-opacity="0.56" stroke="#27272A" stroke-opacity="0.35" stroke-width="0.75" />
               </svg>
-              <span>Medium</span>
+              <span>Intermediate</span>
             </span>
             <span class="swatch-item">
               <svg width="12" height="12" aria-hidden="true">
@@ -366,13 +529,19 @@
       var HEAT_GRID_ROWS = 26;
 
       var HEAT_COLORS = {
-        low: { fill: "#93C5FD", opacity: "0.62" },
-        medium: { fill: "#FDE047", opacity: "0.56" },
-        high: { fill: "#F87171", opacity: "0.66" }
+        low: { fill: "#93C5FD", opacity: "0.62", label: "Low", value: 0.0, dotsPerTertiary: 1, valveAction: "Partially restrict valve (minimum flow)" },
+        medium: { fill: "#FDE047", opacity: "0.56", label: "Intermediate", value: 0.52, dotsPerTertiary: 2, valveAction: "Maintain moderate flow" },
+        high: { fill: "#F87171", opacity: "0.66", label: "High", value: 1.0, dotsPerTertiary: 4, valveAction: "Open valve further (increased flow)" }
       };
 
-      var HOTSPOT_HIGH_MAX_DIST = 0.551;
-      var HOTSPOT_LOW_MIN_DIST = 0.980;
+      var LEVEL_CYCLE = ["low", "medium", "high"];
+      var PRIMARY_XS = [144, 224, 304, 384];
+
+      // Initial state hits all 3 flowchart decision outcomes in the very first scan:
+      // Z1: Low -> Restrict | Z2: High -> Open | Z3: High -> Open | Z4: Intermediate -> Moderate
+      var zoneLevels = ["low", "high", "high", "medium"];
+      var systemActive = true;
+      var currentZone = 0;
 
       var DOT_RADIUS = "1.95";
       var WALL_COLOR = "#27272A";
@@ -393,12 +562,23 @@
         return el;
       }
 
+      // Compute smooth blended heat field from the 4 zone sensor levels
       function sampleHeatLevelAtPoint(x, y) {
-        var nx = (x - (PLATE_X + PLATE_W / 2)) / (PLATE_W / 2);
-        var ny = (y - (PLATE_Y + PLATE_H / 2)) / (PLATE_H / 2);
-        var distance = Math.hypot(nx, ny);
-        if (distance <= HOTSPOT_HIGH_MAX_DIST) return "high";
-        if (distance >= HOTSPOT_LOW_MIN_DIST) return "low";
+        var dy = (y - MID_Y) / 130;
+        var verticalFalloff = Math.exp(-(dy * dy) * 1.45);
+        var sumW = 0;
+        var sumVal = 0;
+
+        for (var i = 0; i < PRIMARY_XS.length; i++) {
+          var dx = (x - PRIMARY_XS[i]) / 60;
+          var w = Math.exp(-(dx * dx) * 1.35);
+          sumW += w;
+          sumVal += w * HEAT_COLORS[zoneLevels[i]].value;
+        }
+
+        var raw = (sumW > 0 ? sumVal / sumW : 0) * (0.28 + 0.72 * verticalFalloff);
+        if (raw >= 0.60) return "high";
+        if (raw <= 0.28) return "low";
         return "medium";
       }
 
@@ -426,14 +606,14 @@
           cap: "round"
         });
         CONVENTIONAL_ROUTES.push({
+          zoneIndex: -1,
           d: "M " + INLET_START_X + " " + MID_Y + " L " + PARALLEL_X_IN + " " + MID_Y + " L " + PARALLEL_X_IN + " " + cy + " L " + PARALLEL_X_OUT + " " + cy + " L " + PARALLEL_X_OUT + " " + MID_Y + " L " + OUTLET_END_X + " " + MID_Y,
-          dotCount: 4,
+          maxDots: 4,
           phaseOffset: ((ci * 3) % PARALLEL_YS.length) / (PARALLEL_YS.length * 4)
         });
       }
 
       // ---------- Cooling Veins (terminated supply spine, 3 branch levels, perimeter return) ----------
-      var PRIMARY_XS = [144, 224, 304, 384];
       var PRIMARY_SPLIT_TOP_Y = 134;
       var PRIMARY_SPLIT_BOT_Y = 206;
       var SECONDARY_DX = 16;
@@ -486,26 +666,6 @@
         { d: "M " + (PLATE_X + PLATE_W - 2) + " " + MID_Y + " L " + OUTLET_END_X + " " + MID_Y, outer: W_OUTLET.outer, inner: W_OUTLET.inner, cap: "butt" }
       ];
 
-      function computeBranchDotCount(points) {
-        var redHits = 0;
-        var totalSamples = 0;
-        for (var i = 0; i < points.length - 1; i++) {
-          var p1 = points[i];
-          var p2 = points[i + 1];
-          for (var s = 0; s <= 6; s++) {
-            var t = s / 6;
-            if (sampleHeatLevelAtPoint(p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t) === "high") {
-              redHits++;
-            }
-            totalSamples++;
-          }
-        }
-        var redFraction = redHits / totalSamples;
-        if (redFraction >= 0.48) return 4;
-        if (redFraction >= 0.30) return 3;
-        return 1;
-      }
-
       var VEIN_ROUTES = [];
       var routeIndex = 0;
       var sides = [-1, 1];
@@ -531,25 +691,19 @@
               { d: "M " + sx + " " + SECONDARY_SPLIT_BOT_Y + " L " + tx + " " + TERTIARY_ELBOW_BOT_Y + " L " + tx + " " + RETURN_BOT_Y, outer: W_TERTIARY.outer, inner: W_TERTIARY.inner, cap: "round" }
             );
 
-            var topDots = computeBranchDotCount([
-              [px, MID_Y], [px, PRIMARY_SPLIT_TOP_Y], [sx, SECONDARY_ELBOW_TOP_Y],
-              [sx, SECONDARY_SPLIT_TOP_Y], [tx, TERTIARY_ELBOW_TOP_Y], [tx, RETURN_TOP_Y]
-            ]);
             VEIN_ROUTES.push({
+              zoneIndex: pi,
               d: "M " + INLET_START_X + " " + MID_Y + " L " + px + " " + MID_Y + " L " + px + " " + PRIMARY_SPLIT_TOP_Y + " L " + sx + " " + SECONDARY_ELBOW_TOP_Y + " L " + sx + " " + SECONDARY_SPLIT_TOP_Y + " L " + tx + " " + TERTIARY_ELBOW_TOP_Y + " L " + tx + " " + RETURN_TOP_Y + " L " + RETURN_RIGHT_X + " " + RETURN_TOP_Y + " L " + RETURN_RIGHT_X + " " + MID_Y + " L " + OUTLET_END_X + " " + MID_Y,
-              dotCount: topDots,
-              phaseOffset: ((routeIndex * 0.6180339) % 1) / topDots
+              maxDots: 4,
+              phaseOffset: ((routeIndex * 0.6180339) % 1)
             });
             routeIndex++;
 
-            var botDots = computeBranchDotCount([
-              [px, MID_Y], [px, PRIMARY_SPLIT_BOT_Y], [sx, SECONDARY_ELBOW_BOT_Y],
-              [sx, SECONDARY_SPLIT_BOT_Y], [tx, TERTIARY_ELBOW_BOT_Y], [tx, RETURN_BOT_Y]
-            ]);
             VEIN_ROUTES.push({
+              zoneIndex: pi,
               d: "M " + INLET_START_X + " " + MID_Y + " L " + px + " " + MID_Y + " L " + px + " " + PRIMARY_SPLIT_BOT_Y + " L " + sx + " " + SECONDARY_ELBOW_BOT_Y + " L " + sx + " " + SECONDARY_SPLIT_BOT_Y + " L " + tx + " " + TERTIARY_ELBOW_BOT_Y + " L " + tx + " " + RETURN_BOT_Y + " L " + RETURN_RIGHT_X + " " + RETURN_BOT_Y + " L " + RETURN_RIGHT_X + " " + MID_Y + " L " + OUTLET_END_X + " " + MID_Y,
-              dotCount: botDots,
-              phaseOffset: (((routeIndex * 0.6180339) + 0.37) % 1) / botDots
+              maxDots: 4,
+              phaseOffset: (((routeIndex * 0.6180339) + 0.37) % 1)
             });
             routeIndex++;
           }
@@ -562,7 +716,7 @@
         { label: "Hierarchical branches", labelX: 304, labelY: 334, targetX: 304, targetY: 206, elbowY: 318 }
       ];
 
-      function buildPlateDiagram(containerId, clipId, segments, routes, callouts, ariaTitle) {
+      function buildPlateDiagram(containerId, clipId, segments, routes, callouts, ariaTitle, isVeins) {
         var container = document.getElementById(containerId);
         var svg = svgEl("svg", {
           viewBox: "0 -14 " + VIEWBOX_W + " " + (VIEWBOX_H + 28),
@@ -576,11 +730,10 @@
         defs.appendChild(clipPath);
         svg.appendChild(defs);
 
-        // White backing
         svg.appendChild(svgEl("rect", { x: PLATE_X, y: PLATE_Y, width: PLATE_W, height: PLATE_H, fill: "#FFFFFF" }));
 
-        // Fine 42x26 flat heat-input grid (1,092 tiles)
         var gridGroup = svgEl("g", { "clip-path": "url(#" + clipId + ")" });
+        var heatRects = [];
         var cellW = PLATE_W / HEAT_GRID_COLS;
         var cellH = PLATE_H / HEAT_GRID_ROWS;
         for (var r = 0; r < HEAT_GRID_ROWS; r++) {
@@ -588,7 +741,7 @@
             var cx = PLATE_X + (c + 0.5) * cellW;
             var cy = PLATE_Y + (r + 0.5) * cellH;
             var style = HEAT_COLORS[sampleHeatLevelAtPoint(cx, cy)];
-            gridGroup.appendChild(svgEl("rect", {
+            var rect = svgEl("rect", {
               x: PLATE_X + c * cellW,
               y: PLATE_Y + r * cellH,
               width: cellW,
@@ -597,19 +750,20 @@
               "fill-opacity": style.opacity,
               stroke: "#27272A",
               "stroke-opacity": "0.11",
-              "stroke-width": "0.4"
-            }));
+              "stroke-width": "0.4",
+              "class": "heat-cell"
+            });
+            gridGroup.appendChild(rect);
+            heatRects.push({ el: rect, cx: cx, cy: cy });
           }
         }
         svg.appendChild(gridGroup);
 
-        // Outer plate border
         svg.appendChild(svgEl("rect", {
           x: PLATE_X, y: PLATE_Y, width: PLATE_W, height: PLATE_H,
           fill: "none", stroke: WALL_COLOR, "stroke-width": "1.5"
         }));
 
-        // Pass 1: dark-grey outer walls
         var wallGroup = svgEl("g", { fill: "none", stroke: WALL_COLOR, "stroke-linejoin": "round" });
         for (var i = 0; i < segments.length; i++) {
           wallGroup.appendChild(svgEl("path", {
@@ -620,7 +774,6 @@
         }
         svg.appendChild(wallGroup);
 
-        // Pass 2: pale blue channel interiors
         var innerGroup = svgEl("g", { fill: "none", stroke: CHANNEL_INTERIOR, "stroke-linejoin": "round" });
         for (var j = 0; j < segments.length; j++) {
           innerGroup.appendChild(svgEl("path", {
@@ -631,7 +784,6 @@
         }
         svg.appendChild(innerGroup);
 
-        // Pass 3: fine blue centerline
         var lineGroup = svgEl("g", {
           fill: "none", stroke: CENTERLINE_COLOR, "stroke-width": "0.85",
           "stroke-opacity": "0.68", "stroke-linejoin": "round", "stroke-linecap": "round"
@@ -641,7 +793,6 @@
         }
         svg.appendChild(lineGroup);
 
-        // Hidden flow routes + animated blue dots
         var routeGroup = svgEl("g", { "aria-hidden": "true" });
         var dotGroup = svgEl("g", { "aria-hidden": "true" });
         var routeEls = [];
@@ -653,12 +804,15 @@
           routeGroup.appendChild(pathEl);
           routeEls.push(pathEl);
 
-          for (var di = 0; di < route.dotCount; di++) {
+          for (var di = 0; di < route.maxDots; di++) {
             var circle = svgEl("circle", { r: DOT_RADIUS, fill: DOT_COLOR });
             dotGroup.appendChild(circle);
             dotInstances.push({
               routeIndex: ri,
-              basePhase: (route.phaseOffset + di / route.dotCount) % 1,
+              zoneIndex: route.zoneIndex,
+              dotSlot: di,
+              maxDots: route.maxDots,
+              basePhase: (route.phaseOffset + di / route.maxDots) % 1,
               circle: circle
             });
           }
@@ -666,7 +820,37 @@
         svg.appendChild(routeGroup);
         svg.appendChild(dotGroup);
 
-        // Inlet and Outlet arrows + labels
+        var valveRefs = [];
+        var sensorRefs = [];
+        if (isVeins) {
+          var valveGroup = svgEl("g", {});
+          for (var zi = 0; zi < PRIMARY_XS.length; zi++) {
+            var zx = PRIMARY_XS[zi];
+            var topLeft = svgEl("line", { y1: 152, y2: 152, stroke: "#18181b", "stroke-width": 2 });
+            var topRight = svgEl("line", { y1: 152, y2: 152, stroke: "#18181b", "stroke-width": 2 });
+            var botLeft = svgEl("line", { y1: 188, y2: 188, stroke: "#18181b", "stroke-width": 2 });
+            var botRight = svgEl("line", { y1: 188, y2: 188, stroke: "#18181b", "stroke-width": 2 });
+            valveGroup.appendChild(topLeft);
+            valveGroup.appendChild(topRight);
+            valveGroup.appendChild(botLeft);
+            valveGroup.appendChild(botRight);
+            valveRefs.push({ x: zx, tl: topLeft, tr: topRight, bl: botLeft, br: botRight });
+
+            var sg = svgEl("g", { "class": "sensor-badge", "data-zone": zi });
+            var ring = svgEl("circle", { cx: zx, cy: MID_Y, r: 9.5, fill: "#FFFFFF", stroke: "#52525B", "stroke-width": 1.3 });
+            var label = svgEl("text", { x: zx, y: MID_Y + 3.2, "text-anchor": "middle", "font-size": 8.5, "font-weight": 600, fill: "#18181B" });
+            label.textContent = "Z" + (zi + 1);
+            sg.appendChild(ring);
+            sg.appendChild(label);
+            (function (zoneIdx) {
+              sg.addEventListener("click", function () { cycleZone(zoneIdx); });
+            })(zi);
+            valveGroup.appendChild(sg);
+            sensorRefs.push({ ring: ring, label: label });
+          }
+          svg.appendChild(valveGroup);
+        }
+
         var arrowGroup = svgEl("g", { fill: WALL_COLOR, stroke: WALL_COLOR, "stroke-width": "1.1" });
         arrowGroup.appendChild(svgEl("line", { x1: 12, y1: MID_Y, x2: 27, y2: MID_Y }));
         arrowGroup.appendChild(svgEl("polygon", { points: "31," + MID_Y + " 24," + (MID_Y - 3.5) + " 24," + (MID_Y + 3.5), stroke: "none" }));
@@ -682,7 +866,6 @@
         outLabel.textContent = "Outlet";
         svg.appendChild(outLabel);
 
-        // Engineering callouts
         if (callouts && callouts.length) {
           var calloutGroup = svgEl("g", { "aria-hidden": "true" });
           for (var mi = 0; mi < callouts.length; mi++) {
@@ -699,38 +882,341 @@
         }
 
         container.appendChild(svg);
-
         var lengths = routeEls.map(function (el) { return el.getTotalLength(); });
-        return { routeEls: routeEls, lengths: lengths, dotInstances: dotInstances };
+        return {
+          routeEls: routeEls,
+          lengths: lengths,
+          dotInstances: dotInstances,
+          heatRects: heatRects,
+          valveRefs: valveRefs,
+          sensorRefs: sensorRefs
+        };
       }
 
-      var plates = [
-        buildPlateDiagram(
-          "plate-conventional",
-          "plate-clip-conventional",
-          CONVENTIONAL_SEGMENTS,
-          CONVENTIONAL_ROUTES,
-          [],
-          "Conventional design cold plate schematic with top-down coolant channels and imposed heat-input grid"
-        ),
-        buildPlateDiagram(
-          "plate-veins",
-          "plate-clip-veins",
-          VEIN_SEGMENTS,
-          VEIN_ROUTES,
-          VEIN_CALLOUTS,
-          "Cooling Veins cold plate schematic with top-down coolant channels and imposed heat-input grid"
-        )
-      ];
+      var convPlate = buildPlateDiagram(
+        "plate-conventional",
+        "plate-clip-conventional",
+        CONVENTIONAL_SEGMENTS,
+        CONVENTIONAL_ROUTES,
+        [],
+        "Conventional design cold plate schematic with top-down parallel coolant channels",
+        false
+      );
+
+      var veinPlate = buildPlateDiagram(
+        "plate-veins",
+        "plate-clip-veins",
+        VEIN_SEGMENTS,
+        VEIN_ROUTES,
+        VEIN_CALLOUTS,
+        "Cooling Veins cold plate schematic with 4 zone sensors, valves, and hierarchical branching channels",
+        true
+      );
+
+      var plates = [convPlate, veinPlate];
+
+      // ---------- Zone Controls Bar ----------
+      var zoneControls = document.getElementById("zone-controls");
+      var zoneButtons = [];
+      for (var zi = 0; zi < 4; zi++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "zone-btn";
+        btn.innerHTML = "<span class='z-name'>Z" + (zi + 1) + "</span><span class='z-state'></span>";
+        (function (idx) {
+          btn.addEventListener("click", function () { cycleZone(idx); });
+        })(zi);
+        zoneControls.appendChild(btn);
+        zoneButtons.push(btn);
+      }
+
+      // ---------- Live ISO SVG Flowchart ----------
+      var fcNodes = {};
+      var fcEdges = {};
+
+      function buildFlowchart() {
+        var container = document.getElementById("flowchart-container");
+        var svg = svgEl("svg", {
+          viewBox: "0 0 760 724",
+          role: "img",
+          "aria-label": "Live ISO process flowchart for sensor-guided adaptive Cooling Veins"
+        });
+
+        var defs = svgEl("defs");
+        var makeMarker = function (id, color) {
+          var mk = svgEl("marker", { id: id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: "auto-start-reverse" });
+          mk.appendChild(svgEl("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }));
+          return mk;
+        };
+        defs.appendChild(makeMarker("arr-slate", "#334155"));
+        defs.appendChild(makeMarker("arr-blue", "#1d4ed8"));
+        defs.appendChild(makeMarker("arr-red", "#b91c1c"));
+        defs.appendChild(makeMarker("arr-amber", "#a16207"));
+        defs.appendChild(makeMarker("arr-sky", "#0369a1"));
+        svg.appendChild(defs);
+
+        svg.appendChild(svgEl("rect", { x: 18, y: 18, width: 724, height: 688, fill: "#FFFFFF", stroke: "#334155", "stroke-width": 1.6 }));
+        var tickXs = [190, 380, 570];
+        var tickYs = [190, 362, 534];
+        for (var tx = 0; tx < tickXs.length; tx++) {
+          svg.appendChild(svgEl("line", { x1: tickXs[tx], y1: 6, x2: tickXs[tx], y2: 18, stroke: "#334155", "stroke-width": 1.2 }));
+          svg.appendChild(svgEl("line", { x1: tickXs[tx], y1: 706, x2: tickXs[tx], y2: 718, stroke: "#334155", "stroke-width": 1.2 }));
+        }
+        for (var ty = 0; ty < tickYs.length; ty++) {
+          svg.appendChild(svgEl("line", { x1: 6, y1: tickYs[ty], x2: 18, y2: tickYs[ty], stroke: "#334155", "stroke-width": 1.2 }));
+          svg.appendChild(svgEl("line", { x1: 742, y1: tickYs[ty], x2: 754, y2: tickYs[ty], stroke: "#334155", "stroke-width": 1.2 }));
+        }
+
+        function addEdge(id, d, markerId) {
+          var p = svgEl("path", { d: d, fill: "none", stroke: "#334155", "stroke-width": 1.5, "stroke-linejoin": "round", "class": "fc-edge", "marker-end": markerId ? "url(#" + markerId + ")" : "" });
+          svg.appendChild(p);
+          fcEdges[id] = p;
+        }
+
+        addEdge("start-read", "M 380 80 L 380 107", "arr-slate");
+        addEdge("read-eval", "M 380 152 L 380 175", "arr-slate");
+        addEdge("eval-high", "M 380 218 L 380 241", "arr-slate");
+        addEdge("high-yes", "M 286 280 L 196 280 L 196 333", "arr-slate");
+        addEdge("high-no", "M 474 280 L 514 280 L 514 311", "arr-slate");
+        addEdge("low-yes", "M 426 350 L 380 350 L 380 405", "arr-slate");
+        addEdge("low-no", "M 602 350 L 620 350 L 620 405", "arr-slate");
+        addEdge("merge-high", "M 196 388 L 196 476 L 380 476 L 380 494", "arr-slate");
+        addEdge("merge-low", "M 380 460 L 380 494", "arr-slate");
+        addEdge("merge-mid", "M 620 460 L 620 476 L 380 476 L 380 494", "arr-slate");
+        addEdge("redist-active", "M 380 538 L 380 559", "arr-slate");
+        addEdge("active-yes", "M 290 596 L 64 596 L 64 130 L 236 130", "arr-slate");
+        addEdge("active-no", "M 380 630 L 380 651", "arr-slate");
+
+        function addText(x, y, str, anchor, size, weight, color) {
+          var t = svgEl("text", { x: x, y: y, "text-anchor": anchor || "middle", "font-size": size || 12, "font-weight": weight || 500, fill: color || "#1e293b" });
+          t.textContent = str;
+          svg.appendChild(t);
+          return t;
+        }
+        addText(262, 272, "Yes", "end", 12, 600, "#334155");
+        addText(494, 272, "No", "middle", 12, 600, "#334155");
+        addText(405, 342, "Yes", "middle", 12, 600, "#334155");
+        addText(664, 342, "No (Intermediate)", "middle", 11.5, 600, "#334155");
+        addText(268, 588, "Yes", "end", 12, 600, "#334155");
+        addText(396, 646, "No", "start", 12, 600, "#334155");
+
+        function makeNode(id, shapeEl, lines, clickFn) {
+          var g = svgEl("g", { "class": clickFn ? "fc-clickable" : "" });
+          shapeEl.classList.add("fc-shape");
+          g.appendChild(shapeEl);
+          var startY = Number(shapeEl.getAttribute("data-cy")) - ((lines.length - 1) * 8) + 4;
+          for (var i = 0; i < lines.length; i++) {
+            var lt = svgEl("text", { x: shapeEl.getAttribute("data-cx"), y: startY + i * 16, "text-anchor": "middle", "font-size": 12.5, "font-weight": 500, fill: "#0f172a" });
+            lt.textContent = lines[i];
+            g.appendChild(lt);
+          }
+          if (clickFn) {
+            g.addEventListener("click", clickFn);
+          }
+          svg.appendChild(g);
+          fcNodes[id] = g;
+        }
+
+        function attrShape(tag, attrs, cx, cy) {
+          attrs["data-cx"] = cx;
+          attrs["data-cy"] = cy;
+          return svgEl(tag, attrs);
+        }
+
+        makeNode("start", attrShape("rect", { x: 320, y: 42, width: 120, height: 38, rx: 19, fill: "#cbd5e1", stroke: "#334155", "stroke-width": 1.6 }, 380, 61), ["START"]);
+        makeNode("read", attrShape("polygon", { points: "252,108 524,108 508,152 236,152", fill: "#dbeafe", stroke: "#334155", "stroke-width": 1.6 }, 380, 130), ["Read 4 Zone Temperature Sensors"]);
+        makeNode("eval", attrShape("rect", { x: 244, y: 176, width: 272, height: 42, fill: "#bfdbfe", stroke: "#334155", "stroke-width": 1.6 }, 380, 197), ["Controller Evaluates Thermal Map"]);
+        makeNode("dec-high", attrShape("polygon", { points: "380,244 474,280 380,316 286,280", fill: "#e2ebf3", stroke: "#334155", "stroke-width": 1.6 }, 380, 280), ["Zone Temp High?"]);
+        makeNode("open", attrShape("rect", { x: 102, y: 336, width: 188, height: 52, fill: "#eff6ff", stroke: "#334155", "stroke-width": 1.6 }, 196, 362), ["Open Valve Further", "(Increased Flow)"]);
+        makeNode("dec-low", attrShape("polygon", { points: "514,314 602,350 514,386 426,350", fill: "#e2ebf3", stroke: "#334155", "stroke-width": 1.6 }, 514, 350), ["Zone Temp Low?"]);
+        makeNode("restrict", attrShape("rect", { x: 284, y: 408, width: 192, height: 52, fill: "#eff6ff", stroke: "#334155", "stroke-width": 1.6 }, 380, 434), ["Partially Restrict Valve", "(Maintain Minimum Flow)"]);
+        makeNode("moderate", attrShape("rect", { x: 518, y: 408, width: 204, height: 52, fill: "#eff6ff", stroke: "#334155", "stroke-width": 1.6 }, 620, 434), ["Maintain Moderate Flow"]);
+        makeNode("redist", attrShape("rect", { x: 236, y: 496, width: 288, height: 42, fill: "#bfdbfe", stroke: "#334155", "stroke-width": 1.6 }, 380, 517), ["Redistribute Coolant & Remove Heat"]);
+        makeNode("dec-active", attrShape("polygon", { points: "380,562 470,596 380,630 290,596", fill: "#e2ebf3", stroke: "#334155", "stroke-width": 1.6 }, 380, 596), ["System Active?"], toggleSystem);
+        makeNode("end", attrShape("rect", { x: 320, y: 652, width: 120, height: 38, rx: 19, fill: "#cbd5e1", stroke: "#334155", "stroke-width": 1.6 }, 380, 671), ["END"]);
+
+        var lg = svgEl("g", {});
+        lg.appendChild(svgEl("rect", { x: 40, y: 616, width: 202, height: 76, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 1 }));
+        lg.appendChild(svgEl("rect", { x: 52, y: 626, width: 22, height: 10, rx: 5, fill: "#cbd5e1", stroke: "#334155", "stroke-width": 1 }));
+        addText(82, 634, "TERMINATOR (Start / End)", "start", 9.5, 500, "#334155");
+        lg.appendChild(svgEl("polygon", { points: "56,643 74,643 70,653 52,653", fill: "#dbeafe", stroke: "#334155", "stroke-width": 1 }));
+        addText(82, 651, "DATA INPUT / OUTPUT", "start", 9.5, 500, "#334155");
+        lg.appendChild(svgEl("rect", { x: 52, y: 660, width: 22, height: 10, fill: "#bfdbfe", stroke: "#334155", "stroke-width": 1 }));
+        addText(82, 668, "PROCESS", "start", 9.5, 500, "#334155");
+        lg.appendChild(svgEl("polygon", { points: "63,674 74,680 63,686 52,680", fill: "#e2ebf3", stroke: "#334155", "stroke-width": 1 }));
+        addText(82, 683, "DECISION", "start", 9.5, 500, "#334155");
+        svg.appendChild(lg);
+
+        container.appendChild(svg);
+      }
+
+      buildFlowchart();
+
+      // ---------- UI Sync Functions ----------
+      var sysBtn = document.getElementById("system-toggle");
+      var fcStatus = document.getElementById("fc-status");
+
+      function clearFlowchartHighlights() {
+        for (var nk in fcNodes) {
+          if (Object.prototype.hasOwnProperty.call(fcNodes, nk)) {
+            fcNodes[nk].classList.remove("fc-node-active", "fc-node-active-high", "fc-node-active-low", "fc-node-active-mid", "fc-node-active-end");
+          }
+        }
+        for (var ek in fcEdges) {
+          if (Object.prototype.hasOwnProperty.call(fcEdges, ek)) {
+            fcEdges[ek].classList.remove("fc-edge-active", "fc-edge-active-high", "fc-edge-active-low", "fc-edge-active-mid");
+            fcEdges[ek].setAttribute("marker-end", "url(#arr-slate)");
+          }
+        }
+      }
+
+      function highlightEdge(id, cls, markerId) {
+        var el = fcEdges[id];
+        if (!el) return;
+        el.classList.add(cls);
+        el.setAttribute("marker-end", "url(#" + markerId + ")");
+      }
+
+      function updateHeatGridsAndValves() {
+        for (var p = 0; p < plates.length; p++) {
+          var rects = plates[p].heatRects;
+          for (var i = 0; i < rects.length; i++) {
+            var style = HEAT_COLORS[sampleHeatLevelAtPoint(rects[i].cx, rects[i].cy)];
+            rects[i].el.setAttribute("fill", style.fill);
+            rects[i].el.setAttribute("fill-opacity", style.opacity);
+          }
+        }
+
+        for (var zi = 0; zi < 4; zi++) {
+          var lvl = zoneLevels[zi];
+          var v = veinPlate.valveRefs[zi];
+          var gap = lvl === "high" ? 4.2 : lvl === "medium" ? 2.4 : 0.9;
+          v.tl.setAttribute("x1", (v.x - 8).toFixed(1));
+          v.tl.setAttribute("x2", (v.x - gap).toFixed(1));
+          v.tr.setAttribute("x1", (v.x + gap).toFixed(1));
+          v.tr.setAttribute("x2", (v.x + 8).toFixed(1));
+          v.bl.setAttribute("x1", (v.x - 8).toFixed(1));
+          v.bl.setAttribute("x2", (v.x - gap).toFixed(1));
+          v.br.setAttribute("x1", (v.x + gap).toFixed(1));
+          v.br.setAttribute("x2", (v.x + 8).toFixed(1));
+
+          var btn = zoneButtons[zi];
+          btn.setAttribute("data-level", lvl);
+          btn.querySelector(".z-state").textContent = HEAT_COLORS[lvl].label;
+          btn.classList.toggle("scanning", systemActive && zi === currentZone);
+
+          var sr = veinPlate.sensorRefs[zi];
+          var isScanning = systemActive && zi === currentZone;
+          var ringColor = lvl === "high" ? "#b91c1c" : lvl === "medium" ? "#a16207" : "#1d4ed8";
+          sr.ring.setAttribute("stroke", ringColor);
+          sr.ring.setAttribute("stroke-width", isScanning ? "2.4" : "1.3");
+          sr.ring.setAttribute("fill", isScanning ? "#eff6ff" : "#FFFFFF");
+        }
+      }
+
+      function applyFlowchartStep(phase) {
+        clearFlowchartHighlights();
+
+        if (!systemActive) {
+          fcNodes["dec-active"].classList.add("fc-node-active-end");
+          highlightEdge("active-no", "fc-edge-active", "arr-blue");
+          fcNodes["end"].classList.add("fc-node-active-end");
+          fcStatus.innerHTML = "<strong>System Active: No</strong> &mdash; controller stopped at <strong>END</strong>.";
+          return;
+        }
+
+        var zName = "Z" + (currentZone + 1);
+        var lvl = zoneLevels[currentZone];
+        var info = HEAT_COLORS[lvl];
+
+        if (phase === 0) {
+          fcNodes["read"].classList.add("fc-node-active");
+          highlightEdge("read-eval", "fc-edge-active", "arr-blue");
+          fcStatus.innerHTML = "Scanning <strong>" + zName + "</strong> sensor &rarr; <strong>" + info.label + "</strong>";
+        } else if (phase === 1) {
+          fcNodes["eval"].classList.add("fc-node-active");
+          highlightEdge("eval-high", "fc-edge-active", "arr-blue");
+          fcStatus.innerHTML = "Evaluating thermal map for <strong>" + zName + "</strong> (" + info.label + ")";
+        } else if (phase === 2) {
+          fcNodes["dec-high"].classList.add("fc-node-active");
+          if (lvl === "high") {
+            highlightEdge("high-yes", "fc-edge-active-high", "arr-red");
+            fcNodes["open"].classList.add("fc-node-active-high");
+          } else {
+            highlightEdge("high-no", "fc-edge-active", "arr-blue");
+            fcNodes["dec-low"].classList.add("fc-node-active");
+            if (lvl === "low") {
+              highlightEdge("low-yes", "fc-edge-active-low", "arr-sky");
+              fcNodes["restrict"].classList.add("fc-node-active-low");
+            } else {
+              highlightEdge("low-no", "fc-edge-active-mid", "arr-amber");
+              fcNodes["moderate"].classList.add("fc-node-active-mid");
+            }
+          }
+          fcStatus.innerHTML = "<strong>" + zName + " (" + info.label + ")</strong> &rarr; " + info.valveAction;
+        } else if (phase === 3) {
+          if (lvl === "high") {
+            highlightEdge("merge-high", "fc-edge-active-high", "arr-red");
+          } else if (lvl === "low") {
+            highlightEdge("merge-low", "fc-edge-active-low", "arr-sky");
+          } else {
+            highlightEdge("merge-mid", "fc-edge-active-mid", "arr-amber");
+          }
+          fcNodes["redist"].classList.add("fc-node-active");
+          fcStatus.innerHTML = "Redistributing coolant through <strong>" + zName + "</strong> branches";
+        } else {
+          highlightEdge("redist-active", "fc-edge-active", "arr-blue");
+          fcNodes["dec-active"].classList.add("fc-node-active");
+          highlightEdge("active-yes", "fc-edge-active", "arr-blue");
+          fcStatus.innerHTML = "<strong>System Active: Yes</strong> &mdash; looping to next zone sensor";
+        }
+      }
+
+      function cycleZone(zoneIdx) {
+        var cur = zoneLevels[zoneIdx];
+        var nextIdx = (LEVEL_CYCLE.indexOf(cur) + 1) % LEVEL_CYCLE.length;
+        zoneLevels[zoneIdx] = LEVEL_CYCLE[nextIdx];
+        currentZone = zoneIdx;
+        fcPhase = 2;
+        fcTimer = 0;
+        updateHeatGridsAndValves();
+        applyFlowchartStep(fcPhase);
+      }
+
+      function toggleSystem() {
+        systemActive = !systemActive;
+        sysBtn.textContent = systemActive ? "System Active: Yes" : "System Active: No";
+        sysBtn.setAttribute("aria-pressed", String(systemActive));
+        sysBtn.classList.toggle("inactive", !systemActive);
+        updateHeatGridsAndValves();
+        applyFlowchartStep(0);
+        if (systemActive) {
+          fcPhase = 0;
+          fcTimer = 0;
+        }
+      }
+
+      sysBtn.addEventListener("click", toggleSystem);
 
       function placeDots(elapsedDistance) {
         for (var p = 0; p < plates.length; p++) {
           var plate = plates[p];
           for (var i = 0; i < plate.dotInstances.length; i++) {
             var inst = plate.dotInstances[i];
+            var activeCount = inst.zoneIndex < 0
+              ? inst.maxDots
+              : HEAT_COLORS[zoneLevels[inst.zoneIndex]].dotsPerTertiary;
+
+            if (inst.dotSlot >= activeCount) {
+              inst.circle.setAttribute("opacity", "0");
+              continue;
+            }
+            inst.circle.setAttribute("opacity", "1");
+
             var totalLength = plate.lengths[inst.routeIndex];
             if (totalLength <= 0) continue;
-            var dist = (inst.basePhase * totalLength + elapsedDistance) % totalLength;
+            var phase = (inst.basePhase + inst.dotSlot / activeCount) % 1;
+            var dist = (phase * totalLength + elapsedDistance) % totalLength;
             var pt = plate.routeEls[inst.routeIndex].getPointAtLength(dist);
             inst.circle.setAttribute("cx", pt.x.toFixed(2));
             inst.circle.setAttribute("cy", pt.y.toFixed(2));
@@ -738,19 +1224,43 @@
         }
       }
 
+      var fcPhase = 0;
+      var fcTimer = 0;
+      var PHASE_DURATION = 0.65;
+
+      updateHeatGridsAndValves();
+      applyFlowchartStep(0);
       placeDots(0);
 
       var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reducedMotion) {
         var lastTime = performance.now();
         var elapsedDistance = 0;
+
         function tick(now) {
           var dt = Math.min((now - lastTime) / 1000, 0.05);
           lastTime = now;
-          elapsedDistance += dt * FLOW_SPEED;
-          placeDots(elapsedDistance);
+
+          if (systemActive) {
+            elapsedDistance += dt * FLOW_SPEED;
+            placeDots(elapsedDistance);
+
+            fcTimer += dt;
+            if (fcTimer >= PHASE_DURATION) {
+              fcTimer = 0;
+              fcPhase += 1;
+              if (fcPhase > 4) {
+                fcPhase = 0;
+                currentZone = (currentZone + 1) % 4;
+              }
+              updateHeatGridsAndValves();
+              applyFlowchartStep(fcPhase);
+            }
+          }
+
           window.requestAnimationFrame(tick);
         }
+
         window.requestAnimationFrame(tick);
       }
     })();
